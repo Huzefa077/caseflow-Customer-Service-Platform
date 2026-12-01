@@ -33,7 +33,7 @@ export async function refreshAccessToken(token: string) {
 
     //part 1 : throw new error
     if (!row || row.revokedAt || row.expiresAt < new Date() || !row.user.isActive) {
-        throw new Error("Invalid refresh token");
+        throw new AppError("Invalid refresh token", 401);
     }
     
 

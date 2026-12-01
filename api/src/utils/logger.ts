@@ -1,6 +1,9 @@
-// WHAT: makes ONE shared "logger" — a notebook where the server writes down what happens (errors, info).
-// WHY:  when something breaks, the user only sees "Something went wrong", so we need our own
-//       private note of the REAL error (what + where) to find and fix it. Other files import this logger.
+// WHAT: makes ONE shared "logger" — a notebook where the server writes
+//  down what happens (errors, info).
+
+// WHY:  when something breaks, the user only sees "Something went wrong", 
+// so we need our own private note of the REAL error (what + where) to find
+// and fix it. Other files import this logger.
 
 import pino from "pino";
 
