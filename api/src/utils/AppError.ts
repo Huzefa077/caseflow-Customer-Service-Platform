@@ -6,3 +6,6 @@ export class AppError extends Error {
         this.statusCode = code;
     }
 }
+
+// here we are defining the error format. 
+// so this is an error class we are defining

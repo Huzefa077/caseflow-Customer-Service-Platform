@@ -23,17 +23,18 @@
 
 | | |
 |---|---|
-| **Week** | 1 |
-| **Step** | 7 — REVISION of Steps 1–6 (no new code) |
-| **Sub-step** | 7.1 — not started |
-| **Git branch** | `main` (up to date, `36bec86`). Branch `step-6-validation` merged and deleted. Step 7 needs no code, so no new branch unless we write something. |
+| **Week** | 2 |
+| **Step** | 8 — Users module (Admin): list, create, change role, deactivate |
+| **Sub-step** | 8.1 — not started (orientation first) |
+| **Git branch** | `main`. Commit the Step 7 changes (refresh controller now uses `AppError`) first, then branch `step-8-users`. |
 
 **Next thing to do:**
 
-- Step 7 (from CLAUDE.md): quiz on Steps 1–6, and I explain the login flow back (request → `validate` → controller → service → bcrypt → JWT + refresh cookie, and what `errorHandler` does when it fails).
-- Still shaky: closures (outer function runs ONCE at startup, inner function runs on EVERY request). On 2026-11-23 I said `loginSchema` runs every time — wrong: `loginSchema` is an object (checklist), the returned inner function runs every time. See Open questions
-- Also still open: `class / extends / super` felt too fast in 6.3 (Open questions).
-- Uncommitted: this notes update + `TO-DO.md` changes (docs only).
+- Commit the Step 7 code change (refresh controller + `AppError(…, 401)` in service). Confirm the 3 Postman refresh tests pass (no cookie / junk cookie → 401, real cookie → 200).
+- Start Step 8 with a short orientation: what the Users module is, which files it adds, which endpoints.
+- Small gaps to watch: `validate` sends its own 400 instead of `AppError` (park); `class / extends / super` still felt fast (Open questions).
+
+> **Step 7 finished ✅ (2026-12-01)** — revision done. I explained the login flow back correctly. Corrected: bcrypt `compare` at login (hashing happens at create); a JWT is signed, not encrypted; `authenticate` = 401 (who are you), `authorize` = 403 (you can't); why a central `errorHandler` beats `try/catch` in every controller; Express 5 catches async throws. Closure now understood: `validate(loginSchema)` runs once at startup and returns the inner function that runs on every request.
 
 > **Step 6 finished ✅ (2026-11-26)** — merged through PR #4 (`36bec86`). Zod `validate` on `/auth/login`, `AppError`, central `errorHandler`, Pino logger. Postman: `{}` → 400, bad email → 400, wrong password → 401, correct login → 200.
 

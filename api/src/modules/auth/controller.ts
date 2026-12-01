@@ -3,7 +3,7 @@
 
 import { Request, Response } from "express";
 import { login, refreshAccessToken, logout } from "./service";
-
+import {AppError} from "../../utils/AppError";
 
 //________________________________________________________________________________________
 
@@ -40,14 +40,12 @@ export async function loginController(req: Request, res: Response) {
 export async function refreshAccessTokenController(req: Request, res: Response) {
     const token = req.cookies.refreshToken;
      if (!token) {
-        return res.status(401).json({ message: "No refresh token, please login" });
+       throw new AppError("No refresh token, please login", 401);
     }
-    try {
+
         const { accessToken } = await refreshAccessToken(token);
         res.status(200).json({ accessToken });
-    } catch(err){
-        res.status(401).json({message: "Auto id verification failed, Please login again"});
-    }
+    
 }
 //_____________________________________________________________________________________________________________
 
